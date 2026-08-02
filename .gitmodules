@@ -1,0 +1,3 @@
+[submodule "stk-code"]
+	path = stk-code
+	url = https://github.com/supertuxkart/stk-code

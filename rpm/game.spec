@@ -1,16 +1,16 @@
-%define _app_orgname org.example
-%define _app_appname gameport
-%define _app_launcher_name Game Port
+%define _app_orgname ru.sashikknox
+%define _app_appname stk
+%define _app_launcher_name Super Tux Kart
 
 Name:       %{_app_orgname}.%{_app_appname}
-Summary:    Game Port by AGENTS.md
+Summary:    Super Tux Kart for Aurora OS
 Release:    1
-Version:    1.0.0
+Version:    1.5.0
 Group:      Amusements/Games
-License:    BSD3
+License:    GPLv3
 Source0:    %{name}.tar.gz
 
-%define __requires_exclude ^libexample.*\\.so.*|libexample\\.so.*$
+%define __requires_exclude ^libSDL2.*\\.so.*|libopenal.*\\.so.*$
 %define __provides_exclude_from ^%{_datadir}/%{name}/lib/.*\\.so.*$
 
 BuildRequires: rsync
