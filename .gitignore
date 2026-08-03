@@ -4,3 +4,10 @@
 # Артефакты сборки AuroraSDK
 build/
 RPMS/
+
+# Генерируется в %install из game.desktop.in
+ru.sashikknox.stk.desktop
+
+# Логи прогонов с устройства и ключи подписи
+run.log
+regular_*.pem
