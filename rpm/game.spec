@@ -127,7 +127,12 @@ sed -i "s/__LAUNCHER_NAME__/%{_app_launcher_name}/g" %{name}.desktop
 
 install -m 655 -D %{name}.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
 
-# game data: data/ from sources + assets merged into a single data/
+# game data: data/ from sources + stk-assets (karts, tracks, textures,
+# library, music, sfx, models). stk-assets is pre-compressed on the host,
+# Android-style (android/generate_assets.sh: 256px textures, opaque png
+# converted to jpg, pngquant; sounds kept original - no ogg tools on host).
+# The full-quality set can be downloaded in-game via "Install full game
+# assets" (Options -> General) into the writable sandbox dir.
 # (--chmod normalizes permissions from svn/git checkouts for rpm-validator)
 mkdir -p %{buildroot}%{_datadir}/%{name}/data
 rsync -a --chmod=D755,F644 --exclude='.svn' --exclude='.git' stk-code/data/ %{buildroot}%{_datadir}/%{name}/data/
