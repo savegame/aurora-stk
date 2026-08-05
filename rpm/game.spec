@@ -10,7 +10,7 @@ Group:      Amusements/Games
 License:    GPLv3
 Source0:    %{name}.tar.gz
 
-%define __requires_exclude ^libSDL2.*\\.so.*|libopenal.*\\.so.*$
+%define __requires_exclude ^libSDL2.*\\.so.*|libopenal.*\\.so.*|libfreetype.*\\.so.*|libharfbuzz.*\\.so.*|libjpeg.*\\.so.*|libgraphite2.*\\.so.*|libresolv.*\\.so.*$
 %define __provides_exclude_from ^%{_datadir}/%{name}/lib/.*\\.so.*$
 
 BuildRequires: rsync
@@ -111,6 +111,16 @@ install -m 0755 -D build/%{_arch}/stk-code/bin/supertuxkart %{buildroot}%{_bindi
 install -D -s build/%{_arch}/libsdl/libSDL2-2.0.so* -t %{buildroot}%{_datadir}/%{name}/lib
 # openal from the build target (direct linking is forbidden by the validator)
 install -D %{_libdir}/libopenal.so.1* -t %{buildroot}%{_datadir}/%{name}/lib/
+# freetype/harfbuzz/jpeg/graphite2 from the build target (forbidden by the
+# validator as direct link dependencies, bundled like openal; graphite2 is
+# a harfbuzz dependency, in both targets it lives only in /usr/lib).
+# libresolv is NOT bundled on purpose: it is a glibc component and drags
+# libc.so.6(GLIBC_PRIVATE) when bundled; it is only excluded from requires
+# (always present on the device, STK uses res_query for DNS SRV/TXT).
+install -D %{_libdir}/libfreetype.so.6* -t %{buildroot}%{_datadir}/%{name}/lib/
+install -D %{_libdir}/libharfbuzz.so.0* -t %{buildroot}%{_datadir}/%{name}/lib/
+install -D %{_libdir}/libjpeg.so.62* -t %{buildroot}%{_datadir}/%{name}/lib/
+install -D /usr/lib/libgraphite2.so.3* -t %{buildroot}%{_datadir}/%{name}/lib/
 
 # then patch elf path for game binary
 patchelf --force-rpath --set-rpath %{_datadir}/%{name}/lib %{buildroot}%{_bindir}/%{name}
